@@ -1,14 +1,15 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Column {
   id: root
 
   property var timerService: null
-  property color foreground: Color.popups.text
-  property color activeColor: Color.accent
+  property color foreground: Commons.Color.popups.text
+  property color activeColor: Commons.Color.accent
   property string fontFamily: Style.font.family
   property bool cursorActive: false
   property int selectedAction: 0

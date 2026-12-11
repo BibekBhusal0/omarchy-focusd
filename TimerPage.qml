@@ -2,14 +2,15 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
   id: root
 
   property var timerService: null
-  property color foreground: Color.popups.text
-  property color activeColor: Color.accent
+  property color foreground: Commons.Color.popups.text
+  property color activeColor: Commons.Color.accent
   property string fontFamily: Style.font.family
   property string progressBarStyle: "linear"
   property bool updateAvailable: false
@@ -287,7 +288,7 @@ Item {
     property string icon: ""
     property string label: ""
     property string value: ""
-    property color foreground: Color.popups.text
+    property color foreground: Commons.Color.popups.text
     property string fontFamily: Style.font.family
 
     width: parent.width
@@ -319,7 +320,7 @@ Item {
   }
 
   component InfoLabel: Text {
-    property color foreground: Color.popups.text
+    property color foreground: Commons.Color.popups.text
     property string fontFamily: Style.font.family
 
     color: foreground
@@ -329,7 +330,7 @@ Item {
   }
 
   component InfoValue: Text {
-    property color foreground: Color.popups.text
+    property color foreground: Commons.Color.popups.text
     property string fontFamily: Style.font.family
 
     color: foreground
@@ -339,8 +340,8 @@ Item {
 
   component LinearFace: Column {
     property var timerService: null
-    property color foreground: Color.popups.text
-    property color activeColor: Color.accent
+    property color foreground: Commons.Color.popups.text
+    property color activeColor: Commons.Color.accent
     property string fontFamily: Style.font.family
 
     width: parent.width
@@ -423,7 +424,7 @@ Item {
         color: foreground
         width: Math.max(progressTrack.height, progressTrack.width * (timerService ? timerService.progress : 0))
 
-        Behavior on width  {
+        Behavior on width {
           NumberAnimation {
             duration: 320
             easing.type: Easing.OutCubic
@@ -435,8 +436,8 @@ Item {
 
   component CircularFace: Item {
     property var timerService: null
-    property color foreground: Color.popups.text
-    property color activeColor: Color.accent
+    property color foreground: Commons.Color.popups.text
+    property color activeColor: Commons.Color.accent
     property string fontFamily: Style.font.family
 
     width: parent.width
@@ -447,7 +448,7 @@ Item {
       width: Math.min(parent.width, parent.height)
       height: width
       progress: timerService ? timerService.progress : 0
-      trackColor: Color.muted
+      trackColor: Commons.Color.muted
       fillColor: foreground
       strokeWidth: Math.max(5, Style.spaceReal(7))
     }
@@ -477,8 +478,8 @@ Item {
 
   component SessionDots: Row {
     property var timerService: null
-    property color foreground: Color.popups.text
-    property color activeColor: Color.accent
+    property color foreground: Commons.Color.popups.text
+    property color activeColor: Commons.Color.accent
 
     spacing: Style.space(8)
 
@@ -496,13 +497,13 @@ Item {
         radius: Style.space(4)
         color: isDone || (isCurrent && timerService && timerService.running) ? activeColor : Qt.rgba(foreground.r, foreground.g, foreground.b, 0.25)
 
-        Behavior on width  {
+        Behavior on width {
           NumberAnimation {
             duration: 150
             easing.type: Easing.OutCubic
           }
         }
-        Behavior on color  {
+        Behavior on color {
           ColorAnimation {
             duration: 150
           }

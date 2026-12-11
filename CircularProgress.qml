@@ -1,12 +1,13 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Canvas {
   id: root
 
   property real progress: 0
-  property color trackColor: Color.muted
-  property color fillColor: Color.accent
+  property color trackColor: Commons.Color.muted
+  property color fillColor: Commons.Color.accent
   property real strokeWidth: Math.max(2, Style.spaceReal(3))
 
   antialiasing: true

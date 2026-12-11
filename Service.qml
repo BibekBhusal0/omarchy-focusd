@@ -81,8 +81,7 @@ Item {
   function killProc(proc) {
     try {
       proc.signal(9);
-    } catch (e) {
-    }
+    } catch (e) {}
     proc.running = false;
   }
 
